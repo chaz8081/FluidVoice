@@ -203,6 +203,12 @@ final class FunctionCallingProvider {
             return .error("Invalid Base URL")
         }
 
+        do {
+            try NetworkPolicy.enforce(url: url)
+        } catch {
+            return .error(error.localizedDescription)
+        }
+
         let isLocal = self.isLocalEndpoint(endpoint)
 
         // Build messages array

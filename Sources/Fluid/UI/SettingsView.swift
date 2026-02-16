@@ -216,6 +216,18 @@ struct SettingsView: View {
 
                             Divider().opacity(0.2)
 
+                            self.settingsToggleRow(
+                                title: "Offline Mode",
+                                description: "Block all non-local network requests (cloud AI, updates, analytics, model downloads).",
+                                footnote: "Only localhost/private LAN endpoints are allowed while enabled.",
+                                isOn: Binding(
+                                    get: { SettingsStore.shared.offlineModeEnabled },
+                                    set: { self.applyOfflineModeChange($0) }
+                                )
+                            )
+
+                            Divider().opacity(0.2)
+
                             // Automatic Updates
                             VStack(alignment: .leading, spacing: 6) {
                                 HStack(alignment: .center) {
@@ -1093,6 +1105,13 @@ struct SettingsView: View {
         SettingsStore.shared.shareAnonymousAnalytics = enabled
         AnalyticsService.shared.setEnabled(enabled)
         AnalyticsService.shared.capture(.analyticsConsentChanged, properties: ["enabled": enabled])
+    }
+
+    private func applyOfflineModeChange(_ enabled: Bool) {
+        SettingsStore.shared.offlineModeEnabled = enabled
+        if enabled {
+            AnalyticsService.shared.setEnabled(false)
+        }
     }
 
     // MARK: - Helper Views

@@ -208,6 +208,12 @@ private actor AnalyticsCore {
 
         guard let url = URL(string: host)?.appendingPathComponent("batch") else { return }
 
+        do {
+            try NetworkPolicy.enforce(url: url)
+        } catch {
+            return
+        }
+
         var payload: [String: Any] = [
             "api_key": apiKey,
             "batch": batch,

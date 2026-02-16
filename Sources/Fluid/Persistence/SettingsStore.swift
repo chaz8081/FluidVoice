@@ -51,6 +51,7 @@ final class SettingsStore: ObservableObject {
         static let enableStreamingPreview = "EnableStreamingPreview"
         static let enableAIStreaming = "EnableAIStreaming"
         static let copyTranscriptionToClipboard = "CopyTranscriptionToClipboard"
+        static let offlineModeEnabled = "OfflineModeEnabled"
         static let autoUpdateCheckEnabled = "AutoUpdateCheckEnabled"
         static let lastUpdateCheckDate = "LastUpdateCheckDate"
         static let updatePromptSnoozedUntil = "UpdatePromptSnoozedUntil"
@@ -852,6 +853,24 @@ final class SettingsStore: ObservableObject {
         }
         set {
             self.defaults.set(newValue, forKey: Keys.autoUpdateCheckEnabled)
+        }
+    }
+
+    /// Global runtime network egress guard.
+    /// When enabled, non-local HTTP(S) requests are blocked by app-level network policy checks.
+    var offlineModeEnabled: Bool {
+        get {
+            let value = self.defaults.object(forKey: Keys.offlineModeEnabled)
+            return value as? Bool ?? false // Default to disabled
+        }
+        set {
+            self.defaults.set(newValue, forKey: Keys.offlineModeEnabled)
+
+            // Harden related settings immediately when entering offline mode.
+            if newValue {
+                self.shareAnonymousAnalytics = false
+                self.autoUpdateCheckEnabled = false
+            }
         }
     }
 

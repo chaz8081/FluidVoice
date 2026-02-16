@@ -241,6 +241,12 @@ final class ModelRepository {
             throw FetchError.invalidURL(details: "Could not construct valid URL from base: \(baseURL)")
         }
 
+        do {
+            try NetworkPolicy.enforce(url: url)
+        } catch {
+            throw FetchError.networkError(details: error.localizedDescription)
+        }
+
         DebugLogger.shared.debug(
             "fetchModels: Fetching models for '\(providerID)' from \(urlString) (isAnthropic=\(isAnthropic))",
             source: "ModelRepository"

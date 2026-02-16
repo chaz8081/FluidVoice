@@ -175,6 +175,7 @@ final class HuggingFaceModelDownloader {
 
     private func downloadFile(relativePath: String, to destination: URL, perFileProgress: ((Double) -> Void)? = nil) async throws {
         let fileURL = self.baseResolveURL.appendingPathComponent(relativePath)
+        try NetworkPolicy.enforce(url: fileURL)
 
         let delegate = DownloadProgressDelegate(onProgress: perFileProgress)
         let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
@@ -231,6 +232,7 @@ final class HuggingFaceModelDownloader {
 
     private func headExpectedLength(relativePath: String) async throws -> Int64 {
         let fileURL = self.baseResolveURL.appendingPathComponent(relativePath)
+        try NetworkPolicy.enforce(url: fileURL)
         var req = URLRequest(url: fileURL)
         req.httpMethod = "HEAD"
         let (_, resp) = try await URLSession.shared.data(for: req)
@@ -251,6 +253,7 @@ final class HuggingFaceModelDownloader {
         guard let url = comps.url else {
             throw NSError(domain: "HF", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid listing URL"])
         }
+        try NetworkPolicy.enforce(url: url)
         let (data, resp) = try await URLSession.shared.data(from: url)
         if let http = resp as? HTTPURLResponse, http.statusCode >= 400 {
             throw NSError(domain: "HF", code: http.statusCode)

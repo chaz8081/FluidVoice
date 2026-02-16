@@ -270,6 +270,8 @@ final class WhisperProvider: TranscriptionProvider {
             )
         }
 
+        try NetworkPolicy.enforce(url: url)
+
         DebugLogger.shared.info("WhisperProvider: Downloading from \(modelURLString)", source: "WhisperProvider")
 
         let maxAttempts = 3

@@ -201,6 +201,8 @@ final class LLMClient {
             throw LLMError.invalidURL
         }
 
+        try NetworkPolicy.enforce(url: url)
+
         // Detect if this is a local endpoint (skip auth for local)
         let isLocal = self.isLocalEndpoint(baseURL)
 

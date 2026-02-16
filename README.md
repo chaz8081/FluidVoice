@@ -21,11 +21,11 @@ Fully open source voice-to-text dictation app for macOS with AI enhancement.
 
 ## Demo
 
-### Command Mode - Take any action on your mac using FluidVoice  
+### Command Mode - Take any action on your mac using FluidVoice
 
 https://github.com/user-attachments/assets/ffb47afd-1621-432a-bdca-baa4b8526301
 
-### Write Mode - Write/Rewrite text in ANY text box in ANY App on your mac  
+### Write Mode - Write/Rewrite text in ANY text box in ANY App on your mac
 
 https://github.com/user-attachments/assets/c57ef6d5-f0a1-4a3f-a121-637533442c24
 
@@ -39,15 +39,16 @@ https://github.com/user-attachments/assets/c57ef6d5-f0a1-4a3f-a121-637533442c24
 
 ![FluidVoice History](assets/history__ss.png)
 
-## New Features (v1.5)   
-- **Overlay with Notch support**
-- **Command Mode**  
-- **Write Mode**    
-- **New History stats**  
-- **Stats to monitor usage**  
+## New Features (v1.5)
 
+- **Overlay with Notch support**
+- **Command Mode**
+- **Write Mode**
+- **New History stats**
+- **Stats to monitor usage**
 
 ## Features
+
 - **Live Preview Mode**: Real-time transcription preview in overlay
 - **Multiple Speech Models**: Parakeet TDT v3 & v2, Apple Speech, and Whisper
 - **Real-time transcription** with extremely low latency
@@ -56,20 +57,25 @@ https://github.com/user-attachments/assets/c57ef6d5-f0a1-4a3f-a121-637533442c24
 - **Smart typing** directly into any app
 - **Menu bar integration** for quick access
 - **Auto-updates** with seamless restart
+- **Offline Mode kill switch** to block all non-local network requests
 
 ## Supported Models
 
 ### Parakeet TDT v3 (Default)
+
 Optimized for Apple Silicon. Supports 25 languages with auto-detection:
 **Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish, Swedish, Russian, Ukrainian.**
 
 ### Parakeet TDT v2
+
 English-only model optimized for higher accuracy and consistency on Apple Silicon.
 
 ### Apple Speech
+
 Uses the native macOS Speech Recognition engine and Speech Analyzer API (macOS 26+).
 
 ### Whisper
+
 Universal support (runs on Intel & Apple Silicon). Supports 99 languages.
 
 ## Quick Start
@@ -80,6 +86,19 @@ Universal support (runs on Intel & Apple Silicon). Supports 99 languages.
 4. Set your preferred hotkey in settings
 5. Optionally add an AI provider API key for enhanced transcription, keys are stored securely in your macOS Keychain. Make sure select "Always allow" for permissions
 
+## Privacy / Offline Mode
+
+FluidVoice includes an in-app **Offline Mode** toggle in Settings.
+
+When enabled, the app blocks all non-local HTTP(S) requests at runtime, including:
+
+- cloud AI provider calls
+- automatic/manual update checks
+- analytics uploads
+- remote model downloads
+
+Local endpoints (localhost and private LAN ranges like `127.x`, `10.x`, `192.168.x`, `172.16-31.x`) continue to work.
+
 ## Requirements
 
 - macOS 14.0 (Sonoma) or later
@@ -88,10 +107,9 @@ Universal support (runs on Intel & Apple Silicon). Supports 99 languages.
 - Microphone access
 - Accessibility permissions for typing
 
+## Join our small community to help us grow and give feedback :) ( Or just hang?!)
 
-## Join our small community to help us grow and give feedback :) ( Or just hang?!)   
-
-https://discord.gg/VUPHaKSvYV  
+https://discord.gg/VUPHaKSvYV
 
 ## Building from Source
 
@@ -110,12 +128,14 @@ Contributions are welcome! Please create an issue first to discuss any major cha
 ### Setting Up Your Development Environment
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/altic-dev/Fluid-oss.git
    cd Fluid-oss
    ```
 
 2. **Open in Xcode:**
+
    ```bash
    open Fluid.xcodeproj
    ```
@@ -129,11 +149,12 @@ Contributions are welcome! Please create an issue first to discuss any major cha
 4. **Build and run** - All dependencies are managed via Swift Package Manager
 
 5. **Build only (no signing):**
+
    ```bash
    xcodebuild -project Fluid.xcodeproj -scheme Fluid -destination 'platform=macOS' build CODE_SIGNING_ALLOWED=NO
    ```
 
-5. **(Optional) Install pre-commit hook** to prevent accidental team ID commits:
+6. **(Optional) Install pre-commit hook** to prevent accidental team ID commits:
    ```bash
    cp scripts/check-team-id.sh .git/hooks/pre-commit
    chmod +x .git/hooks/pre-commit

@@ -59,6 +59,8 @@ final class SimpleUpdater {
             throw SimpleUpdateError.invalidURL
         }
 
+        try NetworkPolicy.enforce(url: releasesURL)
+
         let (data, response) = try await URLSession.shared.data(from: releasesURL)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw SimpleUpdateError.invalidResponse
@@ -87,6 +89,8 @@ final class SimpleUpdater {
         guard let releasesURL = URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases") else {
             throw SimpleUpdateError.invalidURL
         }
+
+        try NetworkPolicy.enforce(url: releasesURL)
 
         let (data, response) = try await URLSession.shared.data(from: releasesURL)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
@@ -118,6 +122,8 @@ final class SimpleUpdater {
         guard let releasesURL = URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases") else {
             throw SimpleUpdateError.invalidURL
         }
+
+        try NetworkPolicy.enforce(url: releasesURL)
 
         let (data, response) = try await URLSession.shared.data(from: releasesURL)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
@@ -159,6 +165,8 @@ final class SimpleUpdater {
         }
 
         guard let asset = asset else { throw SimpleUpdateError.noAsset }
+
+        try NetworkPolicy.enforce(url: asset.browser_download_url)
 
         let tempDir = try FileManager.default.url(
             for: .itemReplacementDirectory,

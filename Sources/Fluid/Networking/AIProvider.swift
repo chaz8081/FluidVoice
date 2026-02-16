@@ -86,6 +86,12 @@ final class OpenAICompatibleProvider: AIProvider {
 
         guard let url = URL(string: fullEndpoint) else { return "Error: Invalid Base URL" }
 
+        do {
+            try NetworkPolicy.enforce(url: url)
+        } catch {
+            return "Error: \(error.localizedDescription)"
+        }
+
         let isLocal = self.isLocalEndpoint(endpoint)
 
         // Check if model is gpt-oss and add reasoning_effort parameter
