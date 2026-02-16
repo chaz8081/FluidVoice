@@ -16,6 +16,7 @@ final class MenuBarManager: ObservableObject {
 
     // Cached menu items to avoid rebuilding entire menu
     private var statusMenuItem: NSMenuItem?
+    private var offlineModeMenuItem: NSMenuItem?
     private var aiMenuItem: NSMenuItem?
 
     // References to app state
@@ -53,6 +54,14 @@ final class MenuBarManager: ObservableObject {
         self.aiProcessingEnabled = SettingsStore.shared.enableAIProcessing
         // Reflect changes to menu when toggled from elsewhere (e.g., General tab)
         self.$aiProcessingEnabled
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.updateMenu()
+            }
+            .store(in: &self.cancellables)
+
+        // React to persisted settings changes made from other views.
+        NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 self?.updateMenu()
@@ -319,6 +328,12 @@ final class MenuBarManager: ObservableObject {
             menu.addItem(statusItem)
         }
 
+        self.offlineModeMenuItem = NSMenuItem(title: "", action: nil, keyEquivalent: "")
+        self.offlineModeMenuItem?.isEnabled = false
+        if let offlineItem = self.offlineModeMenuItem {
+            menu.addItem(offlineItem)
+        }
+
         menu.addItem(.separator())
 
         // AI Processing Toggle
@@ -381,6 +396,11 @@ final class MenuBarManager: ObservableObject {
         let hotkeyInfo = hotkeyShortcut.displayString.isEmpty ? "" : " (\(hotkeyShortcut.displayString))"
         let statusTitle = self.isRecording ? "Recording...\(hotkeyInfo)" : "Ready to Record\(hotkeyInfo)"
         self.statusMenuItem?.title = statusTitle
+
+        // Offline mode indicator
+        let offlineEnabled = SettingsStore.shared.offlineModeEnabled
+        self.offlineModeMenuItem?.title = "Offline Mode Active"
+        self.offlineModeMenuItem?.isHidden = !offlineEnabled
 
         // Update AI toggle text
         let aiTitle = self.aiProcessingEnabled ? "Disable AI Processing" : "Enable AI Processing"
